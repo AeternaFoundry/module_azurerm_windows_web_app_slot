@@ -3,21 +3,22 @@ resource "azurerm_windows_web_app_slot" "windows_web_app_slots" {
 
   app_service_id                                 = each.value.app_service_id
   name                                           = each.value.name
-  virtual_network_subnet_id                      = each.value.virtual_network_subnet_id
-  virtual_network_image_pull_enabled             = each.value.virtual_network_image_pull_enabled
-  virtual_network_backup_restore_enabled         = each.value.virtual_network_backup_restore_enabled
-  tags                                           = each.value.tags
-  service_plan_id                                = each.value.service_plan_id
-  public_network_access_enabled                  = each.value.public_network_access_enabled
-  key_vault_reference_identity_id                = each.value.key_vault_reference_identity_id
-  https_only                                     = each.value.https_only
-  ftp_publish_basic_authentication_enabled       = each.value.ftp_publish_basic_authentication_enabled
-  enabled                                        = each.value.enabled
-  client_certificate_mode                        = each.value.client_certificate_mode
-  client_certificate_exclusion_paths             = each.value.client_certificate_exclusion_paths
-  client_certificate_enabled                     = each.value.client_certificate_enabled
-  client_affinity_enabled                        = each.value.client_affinity_enabled
   app_settings                                   = each.value.app_settings
+  client_affinity_enabled                        = each.value.client_affinity_enabled
+  client_certificate_enabled                     = each.value.client_certificate_enabled
+  client_certificate_exclusion_paths             = each.value.client_certificate_exclusion_paths
+  client_certificate_mode                        = each.value.client_certificate_mode
+  enabled                                        = each.value.enabled
+  end_to_end_tls_encryption_enabled              = each.value.end_to_end_tls_encryption_enabled
+  ftp_publish_basic_authentication_enabled       = each.value.ftp_publish_basic_authentication_enabled
+  https_only                                     = each.value.https_only
+  key_vault_reference_identity_id                = each.value.key_vault_reference_identity_id
+  public_network_access_enabled                  = each.value.public_network_access_enabled
+  service_plan_id                                = each.value.service_plan_id
+  tags                                           = each.value.tags
+  virtual_network_backup_restore_enabled         = each.value.virtual_network_backup_restore_enabled
+  virtual_network_image_pull_enabled             = each.value.virtual_network_image_pull_enabled
+  virtual_network_subnet_id                      = each.value.virtual_network_subnet_id
   webdeploy_publish_basic_authentication_enabled = each.value.webdeploy_publish_basic_authentication_enabled
   zip_deploy_file                                = each.value.zip_deploy_file
 
